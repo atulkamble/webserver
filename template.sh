@@ -1,15 +1,18 @@
 #!/bin/bash
+set -e
+
+# Install Apache and Git
 yum update -y
-yum install httpd git -y
+yum install -y httpd git
 
-systemctl start httpd
-systemctl enable httpd
+# Deploy Pong Game
+git clone https://github.com/atulkamble/pong-game.git /tmp/pong-game
+cp -r /tmp/pong-game/* /var/www/html/
+rm -rf /tmp/pong-game
 
-usermod -a -G apache ec2-user
-chmod 775 /var/www/html
-chown -R ec2-user:apache /var/www/html
+# Configure permissions
+chown -R apache:apache /var/www/html
+chmod -R 755 /var/www/html
 
-cd /var/www/html
-git clone https://github.com/atulkamble/pong-game.git
-mv pong-game/* .
-rm -rf pong-game
+# Start and enable Apache
+systemctl enable --now httpd
