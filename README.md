@@ -1,6 +1,9 @@
 # linux-webserver
 Hosting Website on Linux Webserever - Apache on Amazon Linux and Ubuntu
 ```
+sudo tail -100 /var/log/cloud-init-output.log
+```
+```
 // amazon linux/redhat 
 
 sudo yum install httpd -y 
